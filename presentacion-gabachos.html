@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexo Media × Gabacho's Pizzería — Propuesta Creativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #D62828;
+      --red-dark: #A01E1E;
+      --gold: #D4A843;
+      --gold-dark: #B8922F;
+      --black: #1A1A1A;
+      --bg: #0A0A0A;
+      --card-bg: #1E1E1E;
+      --card-border: #2A2A2A;
+      --white: #FFFFFF;
+      --muted: #999999;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    ::selection { background: var(--red); color: var(--white); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      z-index: 1000;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      border-bottom: 1px solid rgba(214,40,40,0.15);
+    }
+    .nav.visible { transform: translateY(0); }
+    .nav__logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav__links { display: flex; gap: 28px; list-style: none; }
+    .nav__links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+    .nav__links a:hover { color: var(--white); }
+    .nav__links a:hover::after { width: 100%; }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      padding: 120px 5%;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212,168,67,0.1);
+      border: 1px solid rgba(212,168,67,0.25);
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .accent-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 40px 5%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(214,40,40,0.08) 0%, transparent 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(214,40,40,0.06) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      animation: pulse-bg 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulse-bg {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+    }
+
+    .hero__badge {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 0.2s forwards;
+    }
+    .hero__pre {
+      font-family: var(--font-heading);
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 0.4s forwards;
+    }
+    .hero__title {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 0.6s forwards;
+      position: relative;
+    }
+    .hero__title-sub {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      color: var(--red);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 0.8s forwards;
+    }
+    .hero__line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: expandLine 1.2s 1.2s forwards;
+      margin-bottom: 24px;
+    }
+    @keyframes expandLine {
+      to { width: 200px; }
+    }
+    .hero__location {
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 1.4s forwards;
+    }
+    .hero__date {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: rgba(214,40,40,0.2);
+      border: 1px solid rgba(214,40,40,0.4);
+      padding: 6px 18px;
+      border-radius: 20px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 1.6s forwards;
+    }
+    .hero__scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeInUp 0.8s 2s forwards;
+    }
+    .hero__scroll span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .hero__scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(45deg);
+      animation: bounce-arrow 2s infinite;
+    }
+    @keyframes bounce-arrow {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(8px); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      background: linear-gradient(180deg, var(--bg) 0%, rgba(30,30,30,0.3) 100%);
+    }
+    .about__text { flex: 1.2; }
+    .about__text p {
+      color: #ccc;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    .about__stats {
+      flex: 0.8;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 40px rgba(212,168,67,0.1);
+    }
+    .stat-card__number {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card__label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* ── REELS SECTION ── */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .reel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reel-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .reel-card.accent-red:hover { border-color: var(--red); box-shadow: 0 16px 48px rgba(214,40,40,0.12); }
+    .reel-card.accent-gold:hover { border-color: var(--gold); box-shadow: 0 16px 48px rgba(212,168,67,0.12); }
+
+    .reel-card__header {
+      padding: 28px 28px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .reel-card__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .reel-card.accent-red .reel-card__icon { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
+    .reel-card.accent-gold .reel-card__icon { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+
+    .reel-card__info { flex: 1; }
+    .reel-card__title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .reel-card__count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .accent-red .reel-card__count { background: rgba(214,40,40,0.15); color: var(--red); }
+    .accent-gold .reel-card__count { background: rgba(212,168,67,0.15); color: var(--gold); }
+
+    .reel-card__desc {
+      padding: 0 28px 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .reel-card__toggle {
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .reel-card__toggle-icon {
+      transition: transform 0.4s;
+      font-size: 1.2rem;
+    }
+    .reel-card.expanded .reel-card__toggle-icon { transform: rotate(180deg); }
+
+    .reel-card__ideas {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reel-card.expanded .reel-card__ideas {
+      max-height: 1200px;
+    }
+
+    .idea-item {
+      padding: 20px 28px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s;
+    }
+    .reel-card.expanded .idea-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reel-card.expanded .idea-item:nth-child(1) { transition-delay: 0.05s; }
+    .reel-card.expanded .idea-item:nth-child(2) { transition-delay: 0.1s; }
+    .reel-card.expanded .idea-item:nth-child(3) { transition-delay: 0.15s; }
+    .reel-card.expanded .idea-item:nth-child(4) { transition-delay: 0.2s; }
+    .reel-card.expanded .idea-item:nth-child(5) { transition-delay: 0.25s; }
+
+    .idea-item__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .idea-item__number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .accent-red .idea-item__number { background: rgba(214,40,40,0.2); color: var(--red); }
+    .accent-gold .idea-item__number { background: rgba(212,168,67,0.2); color: var(--gold); }
+
+    .idea-item__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .idea-item__desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: 36px;
+    }
+    .idea-item__tags {
+      margin-top: 8px;
+      margin-left: 36px;
+      display: flex;
+      gap: 8px;
+    }
+    .idea-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .idea-tag--easy { background: rgba(76,175,80,0.15); color: #66BB6A; }
+    .idea-tag--medium { background: rgba(255,183,77,0.15); color: #FFB74D; }
+    .idea-tag--fire { background: rgba(214,40,40,0.12); color: #EF5350; }
+
+    /* ── PROMOS SECTION ── */
+    .promos-section {
+      background: linear-gradient(180deg, rgba(30,30,30,0.3) 0%, var(--bg) 100%);
+    }
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .promo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .promo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 16px 16px 0 0;
+    }
+    .promo-card.promo-red::before { background: linear-gradient(90deg, var(--red), var(--red-dark)); }
+    .promo-card.promo-gold::before { background: linear-gradient(90deg, var(--gold), var(--gold-dark)); }
+
+    .promo-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.1);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+
+    .promo-card__emoji {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .promo-card__name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .promo-card__dates {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .promo-red .promo-card__dates { background: rgba(214,40,40,0.15); color: var(--red); }
+    .promo-gold .promo-card__dates { background: rgba(212,168,67,0.15); color: var(--gold); }
+
+    .promo-card__desc {
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .promo-card__reel {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .promo-card__reel strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── CALENDAR ── */
+    .calendar-section {
+      background: linear-gradient(180deg, var(--bg) 0%, rgba(30,30,30,0.3) 100%);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 16px;
+    }
+    .month-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+    .month-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .month-card__header {
+      padding: 24px 28px 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .month-card__name {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+    .month-card__year {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .month-card__body { padding: 20px 28px 28px; }
+    .month-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .month-item:last-child { border-bottom: none; }
+    .month-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .month-dot--red { background: var(--red); }
+    .month-dot--gold { background: var(--gold); }
+    .month-dot--white { background: var(--white); }
+    .month-item__text {
+      font-size: 0.85rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+    .month-item__text strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ── CTA / CONTACTO ── */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 80vh;
+      background: radial-gradient(ellipse at 50% 80%, rgba(214,40,40,0.06) 0%, transparent 60%);
+    }
+    .cta-section .section-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+    .cta-section .section-title span { color: var(--red); }
+
+    .steps {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 220px;
+    }
+    .step__number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .step:nth-child(1) .step__number { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
+    .step:nth-child(2) .step__number { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); }
+    .step:nth-child(3) .step__number { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
+    .step__text {
+      font-size: 0.9rem;
+      color: #ccc;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .step-connector {
+      width: 40px;
+      height: 2px;
+      background: var(--card-border);
+      align-self: center;
+      margin-top: -20px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 5%;
+      border-top: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer__brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .footer__line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto 0;
+    }
+
+    /* ── DIVIDERS ── */
+    .section-divider {
+      width: 60%;
+      max-width: 500px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about { flex-direction: column; gap: 48px; }
+      .reels-grid { grid-template-columns: repeat(2, 1fr); }
+      .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+      .promos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      section { padding: 80px 6%; }
+      .nav__links { display: none; }
+      .reels-grid { grid-template-columns: 1fr; }
+      .promos-grid { grid-template-columns: 1fr; }
+      .calendar-grid { grid-template-columns: 1fr; }
+      .steps { flex-direction: column; gap: 24px; }
+      .step-connector { display: none; }
+      .hero__title { letter-spacing: -1px; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 60px 5%; }
+      .reel-card__header { padding: 20px; }
+      .reel-card__desc { padding: 0 20px 12px; }
+      .idea-item { padding: 16px 20px; }
+      .promo-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">Nexo Media</div>
+    <ul class="nav__links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#reels">Reels</a></li>
+      <li><a href="#promos">Promos</a></li>
+      <li><a href="#calendar">Calendario</a></li>
+      <li><a href="#cta">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero__badge">Nexo Media</div>
+    <div class="hero__pre">Propuesta Creativa</div>
+    <div class="hero__title">Gabacho's</div>
+    <div class="hero__title-sub">Pizzer&iacute;a</div>
+    <div class="hero__line"></div>
+    <div class="hero__location">Yahualica de Gonz&aacute;lez Gallo, Jalisco</div>
+    <div class="hero__date">Mayo 2026</div>
+    <div class="hero__scroll">
+      <span>Desliza para explorar</span>
+      <div class="hero__scroll-arrow"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="about" id="about">
+    <div class="about__text">
+      <div class="section-tag reveal">Sobre Nosotros</div>
+      <h2 class="section-title reveal">Somos Nexo Media</h2>
+      <div class="accent-line reveal"></div>
+      <p class="reveal">Tu agencia de redes sociales nacida en Yahualica. Creamos contenido que la gente quiere ver, no el que se salta. Manejamos tu Instagram, TikTok y Facebook con una sola misi&oacute;n: <strong style="color:var(--white)">que Gabacho&rsquo;s sea la marca de comida m&aacute;s seguida de la regi&oacute;n.</strong></p>
+      <p class="reveal">Sabemos qu&eacute; est&aacute; trending, c&oacute;mo funciona el algoritmo, y lo m&aacute;s importante: conocemos Yahualica. Eso nos da una ventaja que ninguna agencia de fuera tiene.</p>
+      <p class="reveal">Traemos <strong style="color:var(--gold)">27 ideas de reels</strong> listas para grabar, <strong style="color:var(--red)">10 promos nuevas</strong> para llenar mesas, y un calendario de contenido de 3 meses. Todo listo para ejecutar.</p>
+    </div>
+    <div class="about__stats">
+      <div class="stat-card reveal-right stagger-1">
+        <div class="stat-card__number" data-count="2">0</div>
+        <div class="stat-card__label">Creativos dedicados</div>
+      </div>
+      <div class="stat-card reveal-right stagger-2">
+        <div class="stat-card__number" data-count="100" data-suffix="%">0</div>
+        <div class="stat-card__label">Enfocados en tu marca</div>
+      </div>
+      <div class="stat-card reveal-right stagger-3">
+        <div class="stat-card__number" data-count="27">0</div>
+        <div class="stat-card__label">Ideas de reels listas</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ REELS ═══ -->
+  <section id="reels">
+    <div class="section-tag reveal">Contenido</div>
+    <h2 class="section-title reveal">27 Ideas de Reels</h2>
+    <p class="section-subtitle reveal">Para dominar TikTok, Instagram y Facebook. Haz clic en cada categor&iacute;a para ver las ideas.</p>
+    <div class="accent-line reveal"></div>
+
+    <div class="reels-grid">
+
+      <!-- Card 1: ASMR -->
+      <div class="reel-card accent-red reveal stagger-1">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#127909;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">Tomas Satisfactorias &amp; ASMR</div>
+            <span class="reel-card__count">5 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Contenido visual que hipnotiza: queso derretido, carne al fuego, texturas que se antojan.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">El Jal&oacute;n de Queso Perfecto</div>
+            </div>
+            <div class="idea-item__desc">C&aacute;mara lenta de la pizza separ&aacute;ndose con el queso estir&aacute;ndose. Solo audio ASMR del queso crujiendo. Sin m&uacute;sica &mdash; puro sonido real.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">De Ingrediente a Plato</div>
+            </div>
+            <div class="idea-item__desc">Transici&oacute;n m&aacute;gica: ingredientes crudos en la mesa &rarr; corte invisible &rarr; plato terminado y humeante saliendo del horno. 10-15 segundos.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">Ingredientes que Bailan</div>
+            </div>
+            <div class="idea-item__desc">Stop-motion r&aacute;pido de ingredientes &ldquo;volando&rdquo; sobre la masa de pizza uno por uno. Audio trending del momento. 7-10 segundos.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement medio-alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">4</div>
+              <div class="idea-item__name">Sizzle Reel</div>
+            </div>
+            <div class="idea-item__desc">Compilaci&oacute;n de 15 seg: carne siseando en el comal, aceite burbujeando, salsa cayendo sobre el plato. Puro sonido real, cero m&uacute;sica.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">5</div>
+              <div class="idea-item__name">La Primera Mordida</div>
+            </div>
+            <div class="idea-item__desc">Reacci&oacute;n genuina de un cliente probando un platillo por primera vez. Close-up de la mordida + su expresi&oacute;n. Autenticidad = confianza.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Behind the scenes -->
+      <div class="reel-card accent-gold reveal stagger-2">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#129489;&#8205;&#127859;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">Detr&aacute;s de C&aacute;maras</div>
+            <span class="reel-card__count">5 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Lo que pasa en la cocina cuando nadie ve. Prep, caos, y la magia real detr&aacute;s de cada platillo.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">Un D&iacute;a en Gabacho&rsquo;s</div>
+            </div>
+            <div class="idea-item__desc">Desde que abren hasta que cierran: prep de ingredientes, primer cliente del d&iacute;a, hora pico, &uacute;ltimo pedido, luces apagadas. Estilo vlog r&aacute;pido 20-30 seg.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">Caminata de Dos</div>
+            </div>
+            <div class="idea-item__desc">Formato trending: dos del staff caminando lado a lado por la cocina mostrando cada estaci&oacute;n. Audio trending del momento. Dram&aacute;tico y cool.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement medio-alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">As&iacute; Se Hace: Tutorial Expr&eacute;s</div>
+            </div>
+            <div class="idea-item__desc">Tutorial r&aacute;pido de 30 seg sobre c&oacute;mo arman una pizza o unas alitas. &Aacute;ngulo POV sobre el hombro del cocinero. &ldquo;Secretos del chef&rdquo; en texto.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">4</div>
+              <div class="idea-item__name">Expectativa vs Realidad</div>
+            </div>
+            <div class="idea-item__desc">Split screen: lo que el cliente imagina (plato perfecto, cocina limpia) vs la realidad chistosa del caos en la cocina. Humor auto-consciente que conecta.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">5</div>
+              <div class="idea-item__name">De D&oacute;nde Viene Tu Comida</div>
+            </div>
+            <div class="idea-item__desc">Mostrar ingredientes frescos llegando: el mercado local, los proveedores, la calidad de lo que usan. Genera confianza y orgullo local de Yahualica.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement medio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Comedia -->
+      <div class="reel-card accent-red reveal stagger-3">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#128514;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">Comedia y Humor</div>
+            <span class="reel-card__count">5 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Sketches cortos y situaciones que todos los que trabajan en comida entienden. El humor vende.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">POV: Eres el &Uacute;ltimo Cliente</div>
+            </div>
+            <div class="idea-item__desc">POV del cliente que llega 5 minutos antes de cerrar. El drama del staff decidiendo si lo atienden o no. Relatable al 100%.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">Chisme en la Cocina</div>
+            </div>
+            <div class="idea-item__desc">Mini-sketch: el staff platicando mientras preparan pedidos. Chistes internos, m&uacute;sica de fondo, alguien se quema y se r&iacute;e. Camarader&iacute;a real.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">La Presentaci&oacute;n Dram&aacute;tica</div>
+            </div>
+            <div class="idea-item__desc">El mesero presenta una pizza b&aacute;sica como si fuera Michelin: m&uacute;sica &eacute;pica, c&aacute;mara lenta, chef&rsquo;s kiss, spotlight. El contraste = comedia pura.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">4</div>
+              <div class="idea-item__name">Lo Que Pides vs Lo Que Te Comes</div>
+            </div>
+            <div class="idea-item__desc">Cliente: &ldquo;Solo quiero algo ligero&rdquo;. Corte a: 3 platos, alitas, papas, y un frappe. Todos lo hemos hecho. Shareable al m&aacute;ximo.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">5</div>
+              <div class="idea-item__name">Hora de Cerrar</div>
+            </div>
+            <div class="idea-item__desc">El momento exacto en que se apagan las luces: el staff celebra, alguien barre bailando, m&uacute;sica dram&aacute;tica. Relatable para todos en food service.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Engagement -->
+      <div class="reel-card accent-gold reveal stagger-4">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#128227;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">Engagement con Clientes</div>
+            <span class="reel-card__count">5 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Reels que generan comentarios, shares y guardan. El algoritmo ama la interacci&oacute;n.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">&iquest;Cu&aacute;l Eliges?</div>
+            </div>
+            <div class="idea-item__desc">Dos platillos lado a lado con reveal dram&aacute;tico. &ldquo;COMENTA 1 o 2&rdquo;. Luego haces follow-up con el ganador. Serie de contenido + comentarios masivos.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">Reto Gabacho&rsquo;s</div>
+            </div>
+            <div class="idea-item__desc">Challenge para clientes: filma tu mejor cheese pull y etiq&uacute;etanos con el hashtag. Mejor video gana pizza gratis. UGC que genera alcance org&aacute;nico.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">Adivina el Ingrediente Secreto</div>
+            </div>
+            <div class="idea-item__desc">Close-up de ingredientes uno por uno. La gente adivina qu&eacute; platillo est&aacute;s haciendo. Reveal al final. Los comentarios explotan y el watch-through sube.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">4</div>
+              <div class="idea-item__name">Califica Mi Orden</div>
+            </div>
+            <div class="idea-item__desc">Pedidos reales de clientes: &ldquo;&iquest;Qu&eacute; opinan de esta combinaci&oacute;n?&rdquo; La gente debate en comentarios. Funciona tambi&eacute;n con staff probando platillos nuevos.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">5</div>
+              <div class="idea-item__name">Arma Tu Propia</div>
+            </div>
+            <div class="idea-item__desc">&ldquo;Si pudieras poner LO QUE QUIERAS en una pizza, &iquest;qu&eacute; le pones?&rdquo; Leer comentarios y preparar la m&aacute;s votada en el siguiente reel. Serie infinita.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Trending -->
+      <div class="reel-card accent-red reveal stagger-5">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#128640;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">Formatos Trending</div>
+            <span class="reel-card__count">3 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Los formatos que est&aacute;n reventando en mayo 2026. Subirse a la ola antes de que pase.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">B-Roll Espont&aacute;neo</div>
+            </div>
+            <div class="idea-item__desc">Clips sueltos de la operaci&oacute;n diaria editados con el audio trending de la semana. Vapor subiendo, manos amasando, bebida servi&eacute;ndose. R&aacute;pido de hacer, alto impacto visual.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">Embudo de 3 Videos</div>
+            </div>
+            <div class="idea-item__desc">Serie estrat&eacute;gica: Video 1 = hook viral (el vibe del local), Video 2 = valor (c&oacute;mo se hace el platillo), Video 3 = promo espec&iacute;fica. Convierte views en clientes.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">Confesionario Nost&aacute;lgico</div>
+            </div>
+            <div class="idea-item__desc">Don Santos hablando a c&aacute;mara sobre por qu&eacute; abri&oacute; Gabacho&rsquo;s, qu&eacute; significa para &eacute;l y su familia. Audio nost&aacute;lgico de fondo. Emotivo y viral.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Mexicano -->
+      <div class="reel-card accent-gold reveal stagger-6">
+        <div class="reel-card__header">
+          <div class="reel-card__icon">&#127474;&#127485;</div>
+          <div class="reel-card__info">
+            <div class="reel-card__title">100% Mexicano</div>
+            <span class="reel-card__count">4 ideas</span>
+          </div>
+        </div>
+        <div class="reel-card__desc">Contenido que celebra la cultura y la comida mexicana. Orgullo de Yahualica, Jalisco.</div>
+        <div class="reel-card__toggle">
+          <span>Ver ideas</span>
+          <span class="reel-card__toggle-icon">&#9660;</span>
+        </div>
+        <div class="reel-card__ideas">
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">1</div>
+              <div class="idea-item__name">El Dip de Birria</div>
+            </div>
+            <div class="idea-item__desc">Si manejan birria o similar: la toma del dip en el consom&eacute; rojo. C&aacute;mara lenta. Sonido real del l&iacute;quido. EL contenido m&aacute;s viral de comida mexicana en TikTok.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">2</div>
+              <div class="idea-item__name">Abuela vs Chef Moderno</div>
+            </div>
+            <div class="idea-item__desc">Sketch chistoso: la abuela que dice &ldquo;eso no es comida&rdquo; vs el chef joven defendiendo su pizza fusi&oacute;n. Humor generacional mexicano que conecta con todas las edades.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--medium">Medio</span>
+              <span class="idea-tag idea-tag--fire">Engagement alt&iacute;simo</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">3</div>
+              <div class="idea-item__name">ASMR de Salsa en Molcajete</div>
+            </div>
+            <div class="idea-item__desc">Preparaci&oacute;n de salsa desde cero: chiles tost&aacute;ndose, tomate asado, molcajete moliendo. Solo sonidos reales. Historia de la receta en texto overlay.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement alto</span>
+            </div>
+          </div>
+          <div class="idea-item">
+            <div class="idea-item__header">
+              <div class="idea-item__number">4</div>
+              <div class="idea-item__name">&iquest;Sab&iacute;as Que...?</div>
+            </div>
+            <div class="idea-item__desc">Datos curiosos sobre platillos que sirven: el origen de la pizza al pastor, por qu&eacute; se llama &ldquo;Gabacha&rdquo;, curiosidades de Yahualica. Educativo + orgullo local.</div>
+            <div class="idea-item__tags">
+              <span class="idea-tag idea-tag--easy">F&aacute;cil</span>
+              <span class="idea-tag idea-tag--fire">Engagement medio-alto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ PROMOS ═══ -->
+  <section class="promos-section" id="promos">
+    <div class="section-tag reveal">Promociones</div>
+    <h2 class="section-title reveal">10 Promos Nuevas</h2>
+    <p class="section-subtitle reveal">Ideas frescas para llenar mesas y redes. Cada promo tiene su reel sugerido para maximizar alcance.</p>
+    <div class="accent-line reveal"></div>
+
+    <div class="promos-grid">
+
+      <div class="promo-card promo-red reveal stagger-1">
+        <div class="promo-card__emoji">&#128170;</div>
+        <div class="promo-card__name">Combo Pap&aacute; Campe&oacute;n</div>
+        <div class="promo-card__dates">19 &ndash; 21 Junio 2026</div>
+        <div class="promo-card__desc">D&iacute;a del Padre: pap&aacute; come gratis si viene con 2 o m&aacute;s hijos. Pizza grande + bebidas para la familia a precio especial.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;Trae a tu jefe&rdquo; challenge &mdash; hijos grabando la reacci&oacute;n del pap&aacute; al enterarse que come gratis.</div>
+      </div>
+
+      <div class="promo-card promo-gold reveal stagger-2">
+        <div class="promo-card__emoji">&#127754;</div>
+        <div class="promo-card__name">Mariscos de Verano</div>
+        <div class="promo-card__dates">Todo Junio &amp; Julio</div>
+        <div class="promo-card__desc">Combo especial de mariscos: coctel, aguachile o camarones + bebida fr&iacute;a a precio armado. Perfecto para el calor.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> ASMR de mariscos + &ldquo;el coctel perfecto para este calor de Yahualica&rdquo;.</div>
+      </div>
+
+      <div class="promo-card promo-red reveal stagger-3">
+        <div class="promo-card__emoji">&#127837;</div>
+        <div class="promo-card__name">Martes de Pasta</div>
+        <div class="promo-card__dates">Todos los Martes</div>
+        <div class="promo-card__desc">Cualquier pasta del men&uacute; con 25% de descuento. Llena el martes que normalmente es d&iacute;a flojo. Fettuccini, con camar&oacute;n, con pollo&hellip;</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;&iquest;Cu&aacute;l pasta eres seg&uacute;n tu signo?&rdquo; &mdash; contenido divertido + engagement.</div>
+      </div>
+
+      <div class="promo-card promo-gold reveal stagger-4">
+        <div class="promo-card__emoji">&#129309;</div>
+        <div class="promo-card__name">Combo Amigos</div>
+        <div class="promo-card__dates">Todo Julio</div>
+        <div class="promo-card__desc">4 hamburguesas + 4 bebidas + papas jumbo para compartir a precio de grupo. Ideal para vacaciones de verano.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;Etiqueta a 3 amigos y gana un combo gratis&rdquo; &mdash; alcance org&aacute;nico explosivo.</div>
+      </div>
+
+      <div class="promo-card promo-red reveal stagger-1">
+        <div class="promo-card__emoji">&#127856;</div>
+        <div class="promo-card__name">Postre Sorpresa</div>
+        <div class="promo-card__dates">Todo Julio</div>
+        <div class="promo-card__desc">En pedidos mayores a $300, postre gratis al azar. El cliente no sabe cu&aacute;l le toca. Genera emocion y repeat visits.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;&iquest;Qu&eacute; postre te toc&oacute;?&rdquo; &mdash; clientes grabando su sorpresa. UGC espont&aacute;neo.</div>
+      </div>
+
+      <div class="promo-card promo-gold reveal stagger-2">
+        <div class="promo-card__emoji">&#128218;</div>
+        <div class="promo-card__name">Regreso a Clases</div>
+        <div class="promo-card__dates">Agosto 2026</div>
+        <div class="promo-card__desc">Combo estudiantil: pizza personal o boneless + bebida a precio especial presentando credencial de estudiante.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;Lo que necesitas despu&eacute;s de tu primer d&iacute;a de clases&rdquo; &mdash; relatable para j&oacute;venes.</div>
+      </div>
+
+      <div class="promo-card promo-red reveal stagger-3">
+        <div class="promo-card__emoji">&#11088;</div>
+        <div class="promo-card__name">Pizza del Mes</div>
+        <div class="promo-card__dates">Mensual &mdash; Empieza Junio</div>
+        <div class="promo-card__desc">Cada mes una pizza con ingredientes especiales de edici&oacute;n limitada. Solo ese mes. Genera urgencia y FOMO: &ldquo;si no la pruebas hoy, ya no la encuentras&rdquo;.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> Reveal dram&aacute;tico de la pizza del mes + votaci&oacute;n para elegir la siguiente. Serie de contenido infinita.</div>
+      </div>
+
+      <div class="promo-card promo-gold reveal stagger-4">
+        <div class="promo-card__emoji">&#127864;</div>
+        <div class="promo-card__name">Happy Hour Gabacho&rsquo;s</div>
+        <div class="promo-card__dates">Diario &mdash; 2pm a 5pm</div>
+        <div class="promo-card__desc">Cocteles y boneless al 2x1 de 2 a 5 PM. Activa las horas muertas de la tarde. Atr&aacute;e clientes en el horario m&aacute;s flojo.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> &ldquo;POV: descubriste el Happy Hour de Gabacho&rsquo;s&rdquo; &mdash; formato trending + promo directa.</div>
+      </div>
+
+      <div class="promo-card promo-red reveal stagger-1">
+        <div class="promo-card__emoji">&#127798;</div>
+        <div class="promo-card__name">Reto del Picante</div>
+        <div class="promo-card__dates">Weekends de Julio</div>
+        <div class="promo-card__desc">Salsa ULTRA picante de edici&oacute;n limitada. Si te la terminas entera, tu orden es gratis. Firmas una &ldquo;renuncia&rdquo; chistosa. Contenido viral garantizado.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> Filmamos todas las reacciones. Caras rojas, l&aacute;grimas, risas. El tipo de contenido que la gente comparte sin pensarlo.</div>
+      </div>
+
+      <div class="promo-card promo-gold reveal stagger-2">
+        <div class="promo-card__emoji">&#128118;</div>
+        <div class="promo-card__name">Domingo Familiar 2.0</div>
+        <div class="promo-card__dates">Domingos de Verano</div>
+        <div class="promo-card__desc">Ni&ntilde;os menores de 10 a&ntilde;os comen pizza personal gratis con la compra de un platillo adulto. Mini-actividad: los ni&ntilde;os arman su propia pizza.</div>
+        <div class="promo-card__reel"><strong>Reel:</strong> Ni&ntilde;os haciendo sus propias mini-pizzas. Contenido adorable que los pap&aacute;s comparten s&iacute; o s&iacute;.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ CALENDARIO ═══ -->
+  <section class="calendar-section" id="calendar">
+    <div class="section-tag reveal">Calendario</div>
+    <h2 class="section-title reveal">Plan de Contenido</h2>
+    <p class="section-subtitle reveal">Tres meses de contenido planeado. Promos, reels y fechas clave para no improvisar.</p>
+    <div class="accent-line reveal"></div>
+
+    <div class="calendar-grid">
+
+      <div class="month-card reveal stagger-1">
+        <div class="month-card__header">
+          <div class="month-card__name" style="color:var(--red)">Junio</div>
+          <div class="month-card__year">2026</div>
+        </div>
+        <div class="month-card__body">
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Sem 1-2:</strong> Lanzamiento Pizza del Mes #1 + primeros reels ASMR y satisfying shots</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--red"></div>
+            <div class="month-item__text"><strong>19-21 Jun:</strong> Campa&ntilde;a D&iacute;a del Padre &mdash; &ldquo;Combo Pap&aacute; Campe&oacute;n&rdquo;</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Todo el mes:</strong> Inicio de Martes de Pasta, Happy Hour, y Mariscos de Verano</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--white"></div>
+            <div class="month-item__text"><strong>Reels:</strong> 3-4 por semana, mix de ASMR + behind-the-scenes + humor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-card reveal stagger-2">
+        <div class="month-card__header">
+          <div class="month-card__name" style="color:var(--gold)">Julio</div>
+          <div class="month-card__year">2026</div>
+        </div>
+        <div class="month-card__body">
+          <div class="month-item">
+            <div class="month-dot month-dot--red"></div>
+            <div class="month-item__text"><strong>Sem 1:</strong> Lanzamiento Combo Amigos + campa&ntilde;a de verano fuerte</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Weekends:</strong> Reto del Picante &mdash; filmamos todas las reacciones</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--red"></div>
+            <div class="month-item__text"><strong>Sem 3:</strong> Lanzamiento Postre Sorpresa + UGC challenge de cheese pull</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Contin&uacute;a:</strong> Mariscos de Verano, Happy Hour, Martes de Pasta</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--white"></div>
+            <div class="month-item__text"><strong>Reels:</strong> 4-5 por semana, enfoque en humor + engagement + contenido mexicano</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-card reveal stagger-3">
+        <div class="month-card__header">
+          <div class="month-card__name" style="color:var(--red)">Agosto</div>
+          <div class="month-card__year">2026</div>
+        </div>
+        <div class="month-card__body">
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Sem 1-2:</strong> &Uacute;ltimas semanas de verano &mdash; push final de promos estacionales</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--red"></div>
+            <div class="month-item__text"><strong>Sem 3-4:</strong> Lanzamiento &ldquo;Regreso a Clases&rdquo; &mdash; combo estudiantil</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--gold"></div>
+            <div class="month-item__text"><strong>Todo el mes:</strong> Pizza del Mes #3 + Confesionario Nost&aacute;lgico con Don Santos</div>
+          </div>
+          <div class="month-item">
+            <div class="month-dot month-dot--white"></div>
+            <div class="month-item__text"><strong>Reels:</strong> Mix de todas las categor&iacute;as + retrospectiva de verano</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-section" id="cta">
+    <div class="section-tag reveal">Pr&oacute;ximos Pasos</div>
+    <h2 class="section-title reveal">&iquest;Listo para hacer <span>viral</span> a Gabacho&rsquo;s?</h2>
+    <div class="accent-line reveal" style="margin: 0 auto 48px;"></div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step__number">1</div>
+        <div class="step__text">Aprobamos las ideas de reels y el calendario de promos</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step__number">2</div>
+        <div class="step__text">Empezamos a grabar la primera semana de junio</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step__number">3</div>
+        <div class="step__text">Publicamos, medimos resultados, y ajustamos juntos</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="color:var(--muted); font-size:0.9rem; margin-top: 20px;">Propuesta preparada por <strong style="color:var(--gold)">Nexo Media</strong> &mdash; Ram&oacute;n &amp; Emilio</p>
+    <p class="reveal" style="color:var(--muted); font-size:0.85rem; margin-top: 4px;">Yahualica de Gonz&aacute;lez Gallo, Jalisco</p>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer__brand">NEXO MEDIA</div>
+    <div>Hecho con pasi&oacute;n en Yahualica &mdash; 2026</div>
+    <div class="footer__line"></div>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══ -->
+  <script>
+    (function() {
+      // Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function(el) { revealObserver.observe(el); });
+
+      // Animated Counters
+      const counters = document.querySelectorAll('[data-count]');
+      const counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var target = parseInt(el.getAttribute('data-count'));
+            var suffix = el.getAttribute('data-suffix') || '';
+            var start = 0;
+            var duration = 1500;
+            var startTime = null;
+            function animate(ts) {
+              if (!startTime) startTime = ts;
+              var progress = Math.min((ts - startTime) / duration, 1);
+              var ease = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.floor(ease * target) + suffix;
+              if (progress < 1) requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function(el) { counterObserver.observe(el); });
+
+      // Card Accordion
+      var cards = document.querySelectorAll('.reel-card');
+      cards.forEach(function(card) {
+        card.addEventListener('click', function() {
+          var wasExpanded = card.classList.contains('expanded');
+          cards.forEach(function(c) { c.classList.remove('expanded'); });
+          if (!wasExpanded) card.classList.add('expanded');
+        });
+      });
+
+      // Nav show/hide on scroll
+      var nav = document.getElementById('nav');
+      var hero = document.getElementById('hero');
+      var heroHeight = hero.offsetHeight;
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > heroHeight * 0.7) {
+          nav.classList.add('visible');
+        } else {
+          nav.classList.remove('visible');
+        }
+      });
+
+      // Smooth scroll for nav links
+      document.querySelectorAll('.nav__links a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
